@@ -16,6 +16,21 @@ const REQUIRED_PAGES = [
 
 let errors = 0;
 
+// Enforce zero PHP files anywhere in the repository
+function walkDir(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === '.git' || entry.name === 'node_modules') continue;
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkDir(fullPath);
+    } else if (/\.php$/i.test(entry.name)) {
+      console.error(`[FAIL] Forbidden PHP file found: ${path.relative(ROOT, fullPath)}`);
+      errors++;
+    }
+  }
+}
+walkDir(ROOT);
+
 for (const page of REQUIRED_PAGES) {
   const full = path.join(PUBLIC, page);
   if (!fs.existsSync(full)) {
@@ -24,6 +39,11 @@ for (const page of REQUIRED_PAGES) {
     continue;
   }
   const html = fs.readFileSync(full, 'utf8');
+
+  if (/<\?php/i.test(html)) {
+    console.error(`[FAIL] ${page}: contains PHP tags`);
+    errors++;
+  }
 
   // Verify every /assets/... reference exists on disk
   const assetRegex = /["'(](\/assets\/[^"')\s?#,]+)/g;
