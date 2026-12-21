@@ -1,0 +1,296 @@
+/* Runtime enhancements for static 1:1 MoebelART Birgit Horn site
+   Does not alter any Astra or Elementor visual styles. */
+
+/* 1. Hero Background Slideshow (mirrors Elementor Swiper Fade Slideshow) */
+.ma-hero-slideshow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ma-hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 500ms ease;
+  will-change: opacity;
+}
+
+.ma-hero-slide.is-active {
+  opacity: 1;
+}
+
+/* Ensure Elementor background overlay and content sit cleanly above slideshow */
+section[data-settings*="background_slideshow_gallery"] > .elementor-background-overlay {
+  z-index: 1;
+}
+
+section[data-settings*="background_slideshow_gallery"] > .elementor-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* 2. Scroll-to-Top visible state */
+#ast-scroll-top.is-visible {
+  display: block;
+}
+
+/* 3. WPForms honeypot field must stay hidden just like WPForms inline JS */
+#wpforms-11-field_3-container {
+  position: absolute !important;
+  overflow: hidden !important;
+  display: inline !important;
+  height: 1px !important;
+  width: 1px !important;
+  z-index: -1000 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  clip: rect(0 0 0 0) !important;
+}
+
+/* 4. Contact form static feedback banner */
+.ma-form-status {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 3px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ma-form-status--success {
+  background-color: #f3f7f0;
+  border-left: 4px solid #deb668;
+  color: #2c2a26;
+}
+
+.ma-form-status--error {
+  background-color: #fdf2f2;
+  border-left: 4px solid #c0392b;
+  color: #7f1d1d;
+}
+
+.ma-form-status a {
+  color: #2c2a26;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* 5. Elementor-identical Image Lightbox */
+.ma-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms ease, visibility 220ms ease;
+  user-select: none;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.ma-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ma-lightbox__header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.85);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ma-lightbox__counter {
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  pointer-events: auto;
+}
+
+.ma-lightbox__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: auto;
+}
+
+.ma-lightbox__btn {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 3px !important;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.ma-lightbox__btn:hover,
+.ma-lightbox__btn:focus-visible {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  outline: none !important;
+}
+
+.ma-lightbox__btn svg {
+  width: 22px !important;
+  height: 22px !important;
+  fill: #ffffff !important;
+  display: block !important;
+}
+
+.ma-lightbox__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 68px 76px 64px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.ma-lightbox__img {
+  display: block !important;
+  max-width: calc(100vw - 152px) !important;
+  max-height: calc(100vh - 136px) !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.55);
+  transition: transform 220ms ease, opacity 180ms ease;
+  cursor: zoom-in;
+}
+
+.ma-lightbox.is-zoomed .ma-lightbox__img {
+  transform: scale(1.75);
+  cursor: zoom-out;
+}
+
+.ma-lightbox__nav {
+  position: fixed !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: rgba(0, 0, 0, 0.42) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 50% !important;
+  color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  z-index: 4 !important;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.ma-lightbox__nav:hover,
+.ma-lightbox__nav:focus-visible {
+  color: #ffffff !important;
+  background: rgba(0, 0, 0, 0.72) !important;
+  outline: none !important;
+}
+
+.ma-lightbox__nav--prev {
+  left: 18px !important;
+}
+
+.ma-lightbox__nav--next {
+  right: 18px !important;
+}
+
+.ma-lightbox__nav svg {
+  width: 28px !important;
+  height: 28px !important;
+  fill: #ffffff !important;
+  display: block !important;
+}
+
+.ma-lightbox__nav[hidden] {
+  display: none !important;
+}
+
+.ma-lightbox__footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 14px 24px 18px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 14px;
+  line-height: 1.45;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ma-lightbox__caption {
+  display: inline-block;
+  max-width: 820px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+@media (max-width: 768px) {
+  .ma-lightbox__stage {
+    padding: 60px 14px 56px;
+  }
+  .ma-lightbox__nav--prev {
+    left: 6px;
+  }
+  .ma-lightbox__nav--next {
+    right: 6px;
+  }
+}
+
+/* 6. Mobile drawer fallback open guarantee matching Astra off-canvas drawer */
+.ast-mobile-popup-drawer.active {
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.ast-mobile-popup-drawer.active .ast-mobile-popup-overlay {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.ast-mobile-popup-drawer.active .ast-mobile-popup-inner {
+  transform: translate3d(0, 0, 0) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
