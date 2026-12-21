@@ -237,6 +237,9 @@ section[data-settings*="background_slideshow_gallery"] > .elementor-container {
 .ma-lightbox__nav svg {
   width: 28px !important;
   height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  flex-shrink: 0 !important;
   fill: #ffffff !important;
   display: block !important;
 }
