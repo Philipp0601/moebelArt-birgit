@@ -1,5 +1,7 @@
 {
   "projects": {
-    "default": "moebelart-birgit-dev"
+    "default": "moebelart-birgit-dev",
+    "dev": "moebelart-birgit-dev",
+    "prod": "moebelart-birgit"
   }
 }
